@@ -7,6 +7,7 @@
   const research = window.RiseLeapResearch || {};
   const escape = value => String(value || "").replace(/[&<>"']/g, character => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#039;" }[character]));
   const featuredTitles = {
+    "2026-11-06": ["共同案件の準備と、", "顧客のために働くAI"],
     "2026-10-30": ["新たな案件への一歩と、", "AI業務基盤の役割分担"],
     "2026-09-11": ["AIが変わったなら、", "目的と要件も問い直す"],
     "2026-09-04": ["履歴と評価を、", "AIが次の判断へつなぐ"],
