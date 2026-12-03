@@ -149,3 +149,34 @@
 @media(prefers-reduced-motion:reduce){
   .recent-preview.is-changing img{animation:none}.art-ready .now-canvas,.art-ready .recent-editorial,.art-ready .people-layout,.art-ready .knowledge-layout{opacity:1;transform:none;transition:none}.now-canvas-visual img,.now-person-node,.now-keywords em{transition:none}
 }
+
+/* Readability: keep the editorial palette, but separate reading surfaces from art. */
+:root{--os-muted:#514b58;--os-warm:#874233;--art-coral:#874233;--accent:#874233}
+.research-os .visual-caption,.research-os .recent-preview-copy,.research-os .visual-issue{
+  background:#28232f;color:#fffaf4;border-radius:8px;padding:10px 14px;
+}
+.research-os .visual-caption span,.research-os .recent-preview-copy strong{color:#e7ddeb;font-size:11px}
+.research-os .visual-issue{font-size:11px}
+.research-os .now-person-node{background:#302a38;border-radius:8px;padding:14px;color:#fffaf4}
+.research-os .now-person-node span{color:#ffc3ab;font-size:11px}
+.research-os .now-keywords em{color:#e7ddeb;font-size:12px}
+.research-os .now-canvas-note{color:#f2e9f3;background:#302a38;padding:4px 8px;font-size:10px}
+.research-os .now-canvas[data-focus] .now-person-node{opacity:1}
+.research-os .latest-metadata span,.research-os .latest-links a,.research-os .system-strip,.research-os .eyebrow,.research-os .label{font-size:12px}
+.research-os .command-palette input::placeholder,.research-os .archive-search input::placeholder{color:#514b58;opacity:1}
+.research-os :is(.now-canvas,.recent-editorial,.people-layout,.knowledge-layout){opacity:1;transform:none}
+.research-os a:focus-visible,.research-os button:focus-visible,.research-os input:focus-visible,.research-os select:focus-visible,.research-os [tabindex]:focus-visible{
+  outline:2px solid #fff9ed;outline-offset:2px;box-shadow:0 0 0 5px #55347a;
+}
+.research-os main section[id]{scroll-margin-top:90px}
+@media(max-width:780px){
+  .research-os .latest-session{min-height:0;padding-block:36px}
+  .research-os .latest-copy h1,.research-os .recent-row strong{overflow-wrap:anywhere}
+  .research-os .latest-links,.research-os .system-strip{flex-wrap:wrap;gap:8px 14px}
+  .research-os .latest-links a,.research-os .command-open,.research-os .nav-links a{min-height:44px;display:inline-flex;align-items:center}
+  .research-os .menu-toggle{min-height:44px}
+  .research-os .menu-toggle:not([hidden]){justify-content:center}
+  .research-os .recent-preview{min-height:230px}
+  .research-os .archive-search :is(input,select),.research-os .command-palette input{min-height:44px;font-size:16px;max-width:100%}
+}
+@media(prefers-reduced-motion:reduce){html:has(.research-os){scroll-behavior:auto}}

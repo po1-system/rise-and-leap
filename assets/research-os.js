@@ -13,7 +13,10 @@
     "2026-09-04": ["履歴と評価を、", "AIが次の判断へつなぐ"],
     "2026-08-21": ["AIを安全に動かすための", "承認設計と、高品質な", "AI出力を生む", "評価データベース"]
   };
-  let archiveItems = [];
+  let archiveItems = [...document.querySelectorAll(".archive-item[href]")].map(link => ({
+    href: link.getAttribute("href"), date: link.querySelector("time")?.dateTime || "",
+    title: link.querySelector("strong")?.textContent.trim() || "", themes: [], members: []
+  })).filter(item => item.date && item.title);
 
   const dateLabel = date => String(date || "").replaceAll("-", ".");
   const membersLabel = item => item.members?.map(name => name.replace("中村", "").replace("木場", "")).join(" / ") || "健太郎 / 和雄 / 晏門";
@@ -109,7 +112,8 @@
       if (!all.length) { results.innerHTML = '<p class="command-empty">該当する記録がありません。別の語句で試してください。</p>'; return; }
       results.innerHTML = all.slice(0, 12).map(item => `<button type="button" class="command-result" data-command-query="${escape(needle)}" data-command-href="${escape(item.href)}"><time>${dateLabel(item.date)}</time><strong>${escape(item.title)}</strong><span>${escape(item.themes?.[0] || "SESSION")} →</span></button>`).join("");
     };
-    const show = () => { if (!dialog.open) dialog.showModal?.(); render(""); window.setTimeout(() => input.focus(), 0); };
+    const show = () => { if (!dialog.open) dialog.showModal?.(); render(input.value); window.setTimeout(() => input.focus(), 0); };
+    document.addEventListener("archive:rendered", () => { if (dialog.open) render(input.value); });
     opener?.addEventListener("click", show);
     document.querySelectorAll("[data-command-launch]").forEach(link => link.addEventListener("click", event => { event.preventDefault(); show(); }));
     input.addEventListener("input", () => render(input.value));
@@ -154,15 +158,15 @@
   };
 
   const init = items => {
-    archiveItems = items || [];
+    if (items?.length) archiveItems = items;
     renderLatest(archiveItems);
     renderNow();
     renderRecent(archiveItems);
-    setupCommand();
     setupHeader();
     setupReactiveRows();
     setupEditorialMotion();
   };
 
   document.addEventListener("archive:rendered", event => init(event.detail?.items || []), { once: true });
+  setupCommand();
 })();

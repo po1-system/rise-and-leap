@@ -304,3 +304,32 @@ main>.feature,main>.section{scroll-margin-top:150px}
 .meeting-detail .connection-trace{grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr))}
 .meeting-detail .content-card p,.meeting-detail .topic p{overflow-wrap:break-word;word-break:normal}
 @media(max-width:620px){.meeting-detail .topic{padding:28px 24px}.meeting-detail .topic h3{font-size:21px}.meeting-detail .topic p{font-size:17px;line-height:1.9}.meeting-detail .connection-trace{grid-template-columns:1fr}}
+
+/* Reading contrast across the meeting archive, including older article templates. */
+:root{--muted:#514b58;--orange:#874233;--rose:#963750;--violet:#563b86}
+.hero-panel{background:
+  linear-gradient(105deg,rgba(30,25,43,.93),rgba(40,32,52,.82)),
+  url("featured-journey.jpg?v=20260725-gathering-photo") center 56%/cover,#231d31}
+.hero-top,.hero-content,.hero-footer,.hero-copy,.hero-copy p:last-child{color:#fffaf4}
+.hero-footer span,.jp-title{color:#ffe0bc}
+.closing{color:#fffaf4;background:
+  linear-gradient(105deg,rgba(30,25,43,.94),rgba(47,36,68,.83)),
+  url("featured-journey.jpg?v=20260725-gathering-photo") center 56%/cover,#231d31}
+.closing small{color:#f1e5f0}
+.decision .num{background:none;color:var(--rose)}
+.topic .tag{color:var(--rose)!important}
+.archive-rail a{color:#514b58;background:#fffaf3;border-radius:4px;padding:3px 12px 3px 4px}
+.archive-rail a:after{right:3px}
+.story-reveal{opacity:1;transform:none}
+.archive-toc-label,.archive-related-links time,.archive-sibling span,.section-kicker,.topic .tag{font-size:12px}
+.content-card a,.topic p a,.action-owner a{text-decoration:underline;text-underline-offset:.2em}
+a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:2px solid #fff9ed;outline-offset:2px;box-shadow:0 0 0 5px #55347a}
+@media(max-width:620px){
+  .meeting-detail .content-card,.meeting-detail .section-head,.meeting-detail .topic{padding-inline:clamp(16px,5vw,24px)}
+  .content-card p,.topic p,.action-owner li{overflow-wrap:anywhere}
+  .archive-toc-links{scrollbar-width:thin}
+  .archive-toc-links::-webkit-scrollbar{display:block;height:4px}
+  .archive-toc-links a{min-height:44px;display:inline-flex;align-items:center;font-size:12px}
+  main>.feature,main>.section{scroll-margin-top:148px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
