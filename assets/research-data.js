@@ -18,6 +18,7 @@ window.RiseLeapResearch = Object.freeze({
     { id: "amon", number: "03", display: "AMON", title: "AI for Customer Value", keywords: ["Client Context", "Human Preparation", "Trust"] }
   ],
   months: {
+    "2026-12": ["業務自動化と目標設定", "AI WORKFLOWS"],
     "2026-11": ["NOV 2026", "CUSTOMER VALUE", "JOINT WORK · SAFE PROPOSALS · PREPARATION", "顧客業務と共同案件の準備が進み、AIを顧客が価値を感じる成果へ向ける。編集上の月別整理。"],
     "2026-10": ["OCT 2026", "RECOVERY & EXECUTION", "DOTS · CLIENT WORK · EXECUTION", "経験から行動を再設計し、新規案件とAI業務基盤の役割分担へ進んだ。編集上の月別整理。"],
     "2026-09": ["SEP 2026", "EXPERIMENT & REASSESSMENT", "REQUIREMENTS · CREATION · COST", "AIの進化に合わせて要件を問い直し、制作と収益化の検証を広げた。編集上の月別整理。"],
@@ -76,6 +77,7 @@ window.RiseLeapResearch = Object.freeze({
     ["自助モデル", "2026.01", "AI", "人が自分で前へ進める環境"], ["途中式", "2026.05", "途中式", "意図・仮説・判断・修正を残す"], ["文脈", "2026.04", "OpenClaw", "AIと仕事の背景を共有し続ける"], ["逆算", "2026.06", "目標", "未来から届く構造を設計する"], ["自分軸", "2026.08", "時間", "人生を先に決めて仕事を配置する"], ["承認の正当性", "2026.08", "承認", "誰が何を認めたかを照合する"], ["評価データベース", "2026.08", "評価", "人間の評価をAIの学習資産にする"], ["やりたかった度", "2026.09", "Career Lab", "本人の評価を案件探索の学習データにする"], ["AIに埋めさせない安全性", "2026.09", "Approval", "不足した記録を推測で補完せず停止する"], ["能力から課題を選ばない", "2026.09", "会社|課題", "現在の能力ではなく、変えるべき課題から設計する"], ["要件再評価", "2026.09", "Astra|OpenClaw|要件", "AI能力の変化に合わせて、必要な仕様を問い直す"]
   ],
   meetingNotes: {
+    "2026-12-04": { importance: 4, stories: ["thinking"], concepts: ["業務自動化", "効果検証", "逆算した目標設定"], connectsTo: ["2026-11-06"] },
     "2026-11-06": { importance: 5, stories: ["openclaw", "kazuo", "thinking"], concepts: ["顧客のためのAI", "提案の前提となる顧客文脈", "文章から仕事を発見する"], connectsTo: ["2026-10-30", "2026-10-23"] },
     "2026-10-30": { importance: 5, stories: ["openclaw", "kazuo", "thinking"], concepts: ["相手の現状と課題", "AI処理と業務状態の分担"], connectsTo: ["2026-10-02", "2026-10-23"] },
     "2026-10-23": { importance: 5, stories: ["openclaw", "thinking"], concepts: ["依頼と完了の違い"], connectsTo: ["2026-09-11", "2026-10-16"] },
